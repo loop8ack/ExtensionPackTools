@@ -22,7 +22,7 @@ public sealed class ExportSolutionFeature : ExportFeatureBase
     {
         var existingManifestFile = await _solutions.GetCurrentSolutionExtensionsManifestFilePathAsync(MessageBox).ConfigureAwait(false);
 
-        var existingManifest = existingManifestFile?.Length > 0
+        var existingManifest = existingManifestFile?.Length > 0 && File.Exists(existingManifestFile)
             ? await ManifestService.ReadAsync(existingManifestFile).ConfigureAwait(false)
             : null;
 
